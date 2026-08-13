@@ -1,6 +1,7 @@
 # A shared activity link previews as the activity
 
-Board item `PVTI_lAHOADlKOM4A6DWhzg2NJy8` (draft content `DI_lAHOADlKOM4A6DWhzgK6290`), status Todo.
+Board item `PVTI_lAHOADlKOM4A6DWhzg2NJy8` (draft content `DI_lAHOADlKOM4A6DWhzgK6290`).
+**Shipped 2026-08-13** in #70 and #71 — see [What shipped](#what-shipped) at the end.
 
 ## Context
 
@@ -226,3 +227,51 @@ pull requests, the squash merges, and the production gate on `terraform-apply`.
 - Watch that the Pages certificate is still renewing over the following weeks;
   `curl -sv https://<site>/ 2>&1 | grep -i 'issuer\|expire'` against the origin IP shows
   what GitHub is serving behind the proxy.
+
+## What shipped
+
+Both pull requests landed on 2026-08-13, in the order the plan set out.
+
+- **#70** — `worker/src/share/meta.ts` (what the tags say, pure and reading no
+  profile) and `worker/src/share/preview.ts` (the handler), routed GET-only from
+  `worker/src/index.ts`. 38 new tests, against a fixture copied verbatim from the
+  live page. Deployed with nothing routed to it.
+- **#71** — `infrastructure/main/preview.tf` with the route and the SSL setting,
+  `proxied = var.site_preview_enabled` on the three site records, the
+  `SITE_PREVIEW_ENABLED` variable wired through both Terraform workflows and
+  declared in the inventory. Applied cleanly: 2 added, 9 changed, 0 destroyed.
+
+Two things came out better than the plan expected.
+
+**The zone was already on SSL Full.** Once the token could read the setting, it
+answered `full` — so `cloudflare_zone_setting.ssl` adopted the existing value
+rather than changing anything, and proxying the records was safe the moment it
+was applied rather than becoming safe because of it. The resource still earns its
+place: it is now declared instead of being a dashboard setting the route silently
+depends on.
+
+**No rebuild was needed to prove the no-rebuild property.** The last Pages deploy
+was 2026-08-12, before any of this work, and every preview below is generated from
+R2 at request time on that same unchanged build.
+
+### Verified live
+
+| | |
+|---|---|
+| `/`, `/contact/`, `/activities/`, hashed assets | 200, `server: cloudflare` |
+| `?v=a-place-i-admire` | own title, own summary, own 1600px photo, `og:type` article, canonical |
+| `?v=lessons-from-start-with-why` (no media) | falls back to the profile portrait |
+| `?v=long-gone` | untouched — still the feed's tags, page says "Activity not found" |
+| `/activities/` | untouched |
+| `?v=…&utm_source=linkedin&…` | rewritten too, so a LinkedIn repost's own link previews |
+| LinkedIn Post Inspector | card reads "A Place I Admire — Dina Haman" with the photo |
+
+The Post Inspector run is also a re-scrape, so the links already sitting in
+published posts now carry the new card.
+
+### Left undone
+
+Publishing a throwaway activity from Telegram and pasting its link, which needs
+the author's own account. It is the same code path as the seven records above and
+the same request-time read, so nothing about it is untested — it is a confidence
+check rather than a gap.
