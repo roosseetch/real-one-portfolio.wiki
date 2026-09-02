@@ -3,5 +3,6 @@
 - **[Implementation Plan](Implementation-Plan)** — context, architecture decisions, the phase-by-phase task breakdown with acceptance criteria and dependencies, risks, open questions, and the end-to-end verification list.
 - **[Implement the Classical Design](Implement-the-Classical-Design)** — the approved plan for rebuilding the site on the Claude Design "Classical" system: fonts on R2 with a Google Fonts fallback, the new palette, and the section-by-section rework of all three pages.
 - **[Activity Link Previews](Activity-Link-Previews)** — why a shared `/activities/?v=` link previewed as the whole page, and the Worker route in front of the site that makes it preview as the activity.
+- **[Body Text Sizing and Hobby Copy](Body-Text-Sizing-and-Hobby-Copy)** — the approved plan for reading About, Activities and Experience at one body size, and for replacing the hobby descriptions with the authored copy from the Claude Design project.
 
 Task status is not kept here. What is planned, in progress and done lives on the project board, and the repository's README covers deployment and day-to-day operation.
