@@ -6,5 +6,6 @@
 - **[Body Text Sizing and Hobby Copy](Body-Text-Sizing-and-Hobby-Copy)** — the approved plan for reading About, Activities and Experience at one body size, and for replacing the hobby descriptions with the authored copy from the Claude Design project.
 - **[Full-Size Photographs and the Lightbox](Full-Size-Photographs-and-the-Lightbox)** — why site photographs read worse than the same photograph in Telegram, the full-screen viewer on black, and the masthead monogram's divider.
 - **[Serving the AVIF Derivatives](Serving-the-AVIF-Derivatives)** — why every AVIF the pipeline writes was encoded, uploaded and never fetched, the `<picture>` rework across both emission paths, and the Rust binary that replaces the Python and AWS-CLI uploaders.
+- **[Write Articles on the Site](Write-Articles-on-the-Site)** — the approved plan for an `/admin/` editor reached through a 4-hour `crt_`/`upd_` link from the bot: Tiptap with fonts and in-text images, articles stored as validated JSON documents, images still sanitised by GitHub Actions.
 
 Task status is not kept here. What is planned, in progress and done lives on the project board, and the repository's README covers deployment and day-to-day operation.
